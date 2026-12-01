@@ -2348,7 +2348,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.0",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^22.20.5",
+    "@types/node": "^22.20.7",
     "@types/vscode": "1.86.0",
     "@types/ws": "^8.18.1",
     "@typescript-eslint/eslint-plugin": "^8.72.1",
@@ -2364,8 +2364,8 @@
     "ts-loader": "^9.6.2",
     "typescript": "~5.9.3",
     "vitest": "^5.0.5",
-    "webpack": "^5.112.2",
-    "webpack-cli": "^7.2.3"
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.1"
   },
   "dependencies": {
     "@babel/parser": "^8.0.8",
