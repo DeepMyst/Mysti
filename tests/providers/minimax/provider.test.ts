@@ -75,6 +75,12 @@ describe('MiniMax API provider', () => {
     await collect(provider.sendMessage('hello', [], { ...settings(), routedModel: 'MiniMax-M2.7-highspeed' }, null));
     expect(JSON.parse(fetchMock.mock.calls[1][1].body).model).toBe('MiniMax-M2.7-highspeed');
   });
+  it('sends the selected M4 model and reports its context window', async () => {
+    await secrets.store('mysti.minimax.apiKey', 'key');
+    const out = await collect(provider.sendMessage('hello', [], { ...settings(), model: 'MiniMax-M4' }, null));
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).model).toBe('MiniMax-M4');
+    expect(out.at(-1)).toEqual({ type: 'done', contextWindow: 1_000_000 });
+  });
   it('streams split UTF-8, reasoning and usage-only final frames', async () => {
     await secrets.store('mysti.minimax.apiKey', 'key');
     const bytes = new TextEncoder().encode(frame({ choices: [{ delta: { reasoning_content: 'reason' } }] }) + frame({ choices: [{ delta: { content: '你好' }, finish_reason: 'stop' }] }) + 'data: ' + JSON.stringify({ choices: [], usage: { prompt_tokens: 31, completion_tokens: 9 } }));
