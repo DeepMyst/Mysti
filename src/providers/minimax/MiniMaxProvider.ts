@@ -71,6 +71,12 @@ export class MiniMaxProvider extends BaseCliProvider {
         description: 'Same performance, faster and more agile.',
         contextWindow: 204800,
       },
+      {
+        id: 'MiniMax-M4',
+        name: 'MiniMax-M4',
+        description: 'Flagship model with a 1M token context window.',
+        contextWindow: 1_000_000,
+      },
     ],
     defaultModel: 'MiniMax-M2.7',
   };
