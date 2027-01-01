@@ -1,622 +1,329 @@
-> **Mysti 2.0 BETA:** This community translation may describe an earlier release. See the [current English README](README.md) and [2.0 BETA release notes](docs/releases/2.0-beta/RELEASE-NOTES.md) for current behavior. Translation updates are welcome.
+> **Topluluk çevirisi.** Bu sayfa, İngilizce README'nin 2.0.1 Beta 2 sürümünü anlatan haline dayanır. İki metin arasında fark görürseniz [güncel İngilizce README](README.md) geçerlidir. Çeviri güncellemelerine açığız.
 
 <p align="center">
   <a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.pt-BR.md">Português</a> | <a href="README.ar.md">العربية</a> | <a href="README.de.md">Deutsch</a> | <a href="README.fr.md">Français</a> | Türkçe | <a href="README.ru.md">Русский</a>
 </p>
 
-# Mysti - Birlikte Çalışan Yapay Zeka Kodlama Ekibiniz
-
 <p align="center">
-  <img src="resources/Mysti-Logo.png" alt="Mysti Logosu" width="128" height="128">
+  <a href="https://github.com/DeepMyst/Mysti/releases/download/v2.0.1-beta.2/mysti-2.0.1-beta.2.vsix"><strong>Beta 2'yi indirin</strong></a> ·
+  <a href="https://marketplace.visualstudio.com/items?itemName=DeepMyst.mysti">VS Code Marketplace</a> ·
+  <a href="#başlangıç">Hızlı başlangıç</a> ·
+  <a href="docs/DEMO_GALLERY.md">Demoları izleyin</a> ·
+  <a href="#belgeler">Belgeler</a>
 </p>
 
-<p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=DeepMyst.mysti">
-    <img src="https://img.shields.io/visual-studio-marketplace/v/DeepMyst.mysti?style=flat-square&label=Version" alt="Sürüm">
-  </a>
-  <a href="https://marketplace.visualstudio.com/items?itemName=DeepMyst.mysti">
-    <img src="https://img.shields.io/visual-studio-marketplace/i/DeepMyst.mysti?style=flat-square&label=Installs" alt="Kurulumlar">
-  </a>
-  <a href="https://marketplace.visualstudio.com/items?itemName=DeepMyst.mysti">
-    <img src="https://img.shields.io/visual-studio-marketplace/r/DeepMyst.mysti?style=flat-square&label=Rating" alt="Puan">
-  </a>
-  <a href="https://github.com/DeepMyst/Mysti/stargazers">
-    <img src="https://img.shields.io/github/stars/DeepMyst/Mysti?style=flat-square&label=Stars" alt="GitHub Stars">
-  </a>
-  <a href="https://github.com/DeepMyst/Mysti/network/members">
-    <img src="https://img.shields.io/github/forks/DeepMyst/Mysti?style=flat-square&label=Forks" alt="GitHub Forks">
-  </a>
-  <a href="https://github.com/DeepMyst/Mysti/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/License-Apache%202.0-blue?style=flat-square" alt="Lisans">
-  </a>
-</p>
+<table>
+<tr>
+<td width="50%">
 
-<p align="center">
-  <strong>VSCode için Yapay Zeka Kodlama Ekibiniz</strong><br>
-  <em>11 Yapay Zeka sağlayıcısı — Claude Code, Codex, Gemini, Copilot, Cline, Cursor, OpenClaw, OpenCode, Qwen Code, Ollama ve LocalAI — tek başına veya ekip olarak çalışır</em><br>
-  <em>Birden fazla ajanın kolektif zekasının tek bir ajanı aştığı kalabalıkların bilgeliği.</em>
-</p>
+https://github.com/user-attachments/assets/114f70b4-d52a-4d9b-9b42-c18acdc974e4
 
-<p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=DeepMyst.mysti">
-    <img src="https://img.shields.io/badge/VS%20Code%20Marketplace'den%20Kur-007ACC?style=for-the-badge&logo=visual-studio-code" alt="VS Code Marketplace'den Kur">
-  </a>
-</p>
+</td>
+<td width="50%">
 
-<p align="center">
-  <a href="#yapay-zekanızı-seçin">Sağlayıcılar</a> •
-  <a href="#beyin-fırtınası-modu">Beyin Fırtınası</a> •
-  <a href="#temel-özellikler">Özellikler</a> •
-  <a href="#hızlı-başlangıç">Hızlı Başlangıç</a> •
-  <a href="#yapılandırma">Yapılandırma</a> •
-  <a href="#dokümantasyon">Dokümanlar</a>
-</p>
+https://github.com/user-attachments/assets/b1a6b569-2be6-4ba9-8e37-e3dcdf9de626
 
----
+</td>
+</tr>
+<tr>
+<td align="center"><b>Kör noktalar</b> · 59 sn<br><sub>Bir ajanın kaçırdığını iki ajan nasıl görür</sub></td>
+<td align="center"><b>Oy birliği</b> · 44 sn<br><sub>Bir kez sorun, aralarında tartışsınlar</sub></td>
+</tr>
+</table>
 
-## v0.3.4'teki Yenilikler
+![Mysti: ajanlarınız VS Code içinde birlikte çalışıyor](docs/releases/2.0.1-beta.2/media/hero.png)
 
-### 11 Yapay Zeka Sağlayıcısı
+# Mysti
 
-Mysti artık **11 yapay zeka sağlayıcısını** destekliyor — Claude Code, Codex, Gemini, GitHub Copilot, Cline, Cursor ve OpenClaw'ın yanına **OpenCode**, **Qwen Code**, **Ollama** ve **LocalAI** eklendi. Ollama/LocalAI ile yerel modeller çalıştırın veya OpenCode ve Qwen Code gibi bulut sağlayıcıları kullanın. Her sağlayıcının arayüzde kendine özgü logosu var.
+### Kodlama ajanlarınız. Tek bir ortak iş akışı.
 
-### Qwen Code
+**Claude Code, Codex ve diğer kodlama ajanlarını VS Code içinde bir araya getirin.** Birbirinden bağımsız görüşler isteyin, biten işi başka bir ajana devredin; bağlamı, ilerlemeyi ve yanıtları tek bir sohbette tutun.
 
-Alibaba'nın derin akıl yürütme yeteneklerine sahip yapay zeka kodlama CLI'ı. Sorunsuz entegrasyon için Claude Code ile aynı akış protokolünü kullanır. Plan, auto-edit ve yolo onay modlarıyla Qwen3 Coder modellerini destekler.
+Tek bir ajanla başlayın. İş başka bir bakış açısı gerektirdiğinde bir gözden geçiren ekleyin. Görsel denemeler için Canvas'ı, daha derin bir tartışmayı hak eden kararlar için Brainstorm'u (beyin fırtınası) kullanın.
 
-### OpenCode
+**[Test edilmiş Beta 2 VSIX dosyasını indirin →](https://github.com/DeepMyst/Mysti/releases/download/v2.0.1-beta.2/mysti-2.0.1-beta.2.vsix)** · [Marketplace'ten kurun](https://marketplace.visualstudio.com/items?itemName=DeepMyst.mysti) · [Yenilikleri görün](CHANGELOG.md)
 
-Tek bir CLI üzerinden Anthropic, OpenAI, Google ve Groq'u destekleyen çoklu arka uç kodlama ajanı. Yapılandırılmış varsayılan modelinizi kullanır — belirli sağlayıcılara bağımlılık yok.
+[![main dalında CI](https://github.com/DeepMyst/Mysti/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/DeepMyst/Mysti/actions/workflows/ci.yml?query=branch%3Amain)
+[![VS Code Marketplace](https://img.shields.io/badge/Marketplace-Install-007ACC)](https://marketplace.visualstudio.com/items?itemName=DeepMyst.mysti)
+[![VS Code 1.86+](https://img.shields.io/badge/VS_Code-1.86%2B-007ACC)](docs/GETTING-STARTED.md)
+[![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-9bdfc2)](LICENSE)
 
-### Yerel Yapay Zeka Desteği
+> **Güncel GitHub sürümü: 2.0.1 · Beta 2.** Marketplace'teki sürüm için [eklenti sayfasına bakın](https://marketplace.visualstudio.com/items?itemName=DeepMyst.mysti). Mysti hâlâ beta aşamasındadır; projenizde kullanmaya karar verirken [doğrulanmış durumu ve kalan işleri](docs/PRODUCTION_READINESS.md) inceleyin.
 
-**Ollama** ve **LocalAI** ile yapay zeka modellerini yerel olarak çalıştırın — bulut aboneliği gerekmez. Tam gizlilik, sıfır gecikme, modelleriniz üzerinde tam kontrol.
+[Neden Mysti](#neden-mysti) · [Çalışırken görün](#çalışırken-görün) · [Başlangıç](#başlangıç) · [Kullanım örnekleri](#ajanlarınızı-işe-koşun) · [Özellikler](#bir-sohbet-penceresinden-fazlası) · [Sağlayıcılar](#tercih-ettiğiniz-ajanları-getirin) · [SSS](#sık-sorulan-sorular)
 
----
+## Neden Mysti
 
-## Saniyeler İçinde Kurulum
+Bir kodlama işi çoğu zaman birden fazla düşünme biçimi ister: kodu anlamak, bir değişiklik önermek, yaklaşımı sorgulamak, sonra da sonucu gözden geçirmek. Mysti bu adımları tek bir yerde buluşturur.
 
-**VS Code'dan:** `Ctrl+P` (Mac'te `Cmd+P`) tuşlarına basın, ardından yapıştırın:
+- **Bağımsız yanıtları karşılaştırın.** Tek bir mesajda birkaç ajana seslenin; ilerlemeleri ve sonuçları ayrı ayrı göründüğü için kimin ne dediğini bilin.
+- **Devri açıkça belirtin.** Bir ajandan işi bitirmesini isteyin, **ardından** başka bir ajan, tamamlanan sonucu bağlam olarak alıp gözden geçirsin.
+- **Kodu sohbete taşıyın.** Aynı içeriği tekrar tekrar kopyalamak yerine dosya bahsetmelerini, seçili kodu, tanılamaları ve Git bağlamını kullanın.
+- **Sevdiğiniz araçlarla devam edin.** 16 sağlayıcı bağdaştırıcısı arasından seçim yapın ya da Mysti koordinatörünü kullanın. Her sağlayıcı kendi model, hesap ve yetenek ayarlarını korur.
+- **İşi düzenleyicinizden takip edin.** Sohbet geçmişi, ajan etkinliği, görsel çıktılar ve ilgili bağlı kaynaklar arasında geçiş yapın.
 
-```
-ext install DeepMyst.mysti
-```
+## Çalışırken görün
 
-**Veya** [VS Code Marketplace'den kurun](https://marketplace.visualstudio.com/items?itemName=DeepMyst.mysti)
+**3 dakika 18 saniyelik sesli anlatımlı turu izleyin:** Maya'nın ajanlarıyla geçirdiği bir haftayı takip edin: kurulum, sağlayıcı seçimi, ajanlar arası devir, Brainstorm, erişim denetimleri, geçmiş, Canvas ve bağlı araçlar.
 
----
+https://github.com/user-attachments/assets/33aca1be-8fc2-4e0f-957a-153952289a85
 
-## Yapay Zekanızı Seçin
+[15 özellik demosunun tümünü keşfedin →](docs/DEMO_GALLERY.md) · [Turun bölümleri](docs/DEMO_GALLERY.md#tour-chapters) · [Özgün kayıtları indirin](https://github.com/DeepMyst/Mysti/releases/download/v2.0.1-beta.2/mysti-2.0.1-beta.2-feature-demos.zip)
 
-Mysti, zaten sahip olduğunuz yapay zeka kodlama araçlarıyla çalışır. **Ekstra abonelik gerekmez.**
+*Turda, yayımlanan arayüz üzerinde açıkça etiketlenmiş örnek veriler kullanılır. Sağlayıcı hesapları ve canlı hizmetlerin davranışı ayrıca belgelenmiştir.*
 
-<p align="center">
-  <img src="docs/gifs/agent switching.gif" alt="Ajan Değiştirme" width="450">
-</p>
+## Başlangıç
 
-| Sağlayıcı | En İyi Kullanım |
-|-----------|----------------|
-| **Claude Code** | Derin akıl yürütme, karmaşık yeniden yapılandırma, kapsamlı analiz |
-| **Codex** | Hızlı iterasyonlar, tanıdık OpenAI stili |
-| **Gemini** | Hızlı yanıtlar, Google ekosistemi entegrasyonu |
-| **GitHub Copilot** | GitHub aboneliği ile çoklu model erişimi (Claude, GPT-5, Gemini) |
-| **Cline** | Plan/Act modu, yapılandırılmış görev tamamlama |
-| **Cursor** | Otomatik model seçimi, Claude, GPT-5, Gemini ile çoklu model |
-| **OpenClaw** | Gerçek zamanlı WebSocket akışı, yapılandırılabilir düşünme seviyeleri |
-| **OpenCode** | Çoklu arka uç ajanı (Anthropic, OpenAI, Google, Groq) |
-| **Qwen Code** | Alibaba'nın yapay zeka kodlama ajanı, derin akıl yürütme |
-| **Ollama** | Yerel LLM çıkarımı, gizlilik öncelikli, abonelik gereksiz |
-| **LocalAI** | Kendi barındırdığınız yapay zeka modelleri, tam kontrol |
+**VS Code 1.86 veya üstüne**, Windows, macOS ya da Linux üzerinde güvenilir olarak işaretlenmiş yerel bir çalışma alanına ve **yapılandırılmış bir sağlayıcıya** ihtiyacınız var. İkinci bir sağlayıcı günlük sohbet için isteğe bağlıdır; iki ajanın yer aldığı iş akışları içinse gereklidir.
 
-**Tek tıkla sağlayıcı değiştirin. Bağımlılık yok.**
+### 1. Mysti'yi kurun
 
-### Neden Mysti?
+İncelemeden geçmiş **2.0.1 Beta 2** derlemesi için [VSIX dosyasını indirin](https://github.com/DeepMyst/Mysti/releases/download/v2.0.1-beta.2/mysti-2.0.1-beta.2.vsix), Komut Paleti'ni açın, **Extensions: Install from VSIX** komutunu seçin ve indirdiğiniz dosyayı gösterin. Mevcut bir kurulumu güncellediyseniz ardından VS Code'u yeniden yükleyin.
 
-| Copilot/Cursor'a Karşı | Mysti Avantajı |
-|------------------------|---------------|
-| Tek yapay zeka | **Çoklu ajan beyin fırtınası** — iki yapay zeka 5 stratejiyle işbirliği yapar |
-| Tek sağlayıcıya bağımlı | **11 sağlayıcı** — Claude, Codex, Gemini, Copilot, Cline, Cursor, OpenClaw, OpenCode, Qwen, Ollama, LocalAI |
-| Kara kutu | **Tam izin kontrolü** — salt okunurdan tam erişime |
-| Genel yanıtlar | **16 persona** — mimar, hata ayıklayıcı, güvenlik uzmanı... |
-| Manuel iş akışı | **Otonom mod** — yapay zeka güvenlik kontrolleriyle bağımsız çalışır |
-| Ajanlar arası yönlendirme yok | **@bahsetme** — görevleri satır içinde belirli ajanlara yönlendirin |
+Dilerseniz [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=DeepMyst.mysti)'te o anda yayında olan sürümü de kurabilirsiniz. [GitHub sürüm sayfasında](https://github.com/DeepMyst/Mysti/releases/tag/v2.0.1-beta.2) beta paketinin tam kendisi, sağlama toplamları ve doğrulama kaydı bulunur.
 
----
+### 2. Bir ajan bağlayın
 
-## Çalışırken Görün
+Komut Paleti'nden **Mysti: Open Chat** komutunu çalıştırın ya da Etkinlik Çubuğu'nda Mysti'ye tıklayın. Bir sağlayıcı seçin; kurulum kartını izleyerek kurulumu, oturum açma durumunu ve kullanılabilir modelleri kontrol edin.
 
-<p align="center">
-  <img src="docs/gifs/main screen.gif" alt="Mysti Sohbet Arayüzü" width="700">
-</p>
+Mevcut Claude Code, Codex veya desteklenen başka bir sağlayıcı hesabınızı kullanın. Yerel modeller için Ollama ya da LocalAI'ı yapılandırın. Mysti koordinatörü, DeepMyst hesabıyla oturum açmayı veya doğrudan yapılandırılmış bir OpenRouter anahtarını destekler. [Sağlayıcı kurulumu →](docs/PROVIDERS.md)
 
-<p align="center"><em>Sözdizimi vurgulama, Markdown desteği ve Mermaid diyagramlarıyla güzel, modern sohbet arayüzü</em></p>
+### 3. İlk iş olarak dar kapsamlı bir görev verin
 
-<p align="center">
-  <img src="docs/gifs/Task list rendering and progress tracking.gif" alt="Görev Listesi Oluşturma" width="700">
-</p>
+**Add to Mysti Context** ile bir dosya ya da seçili kodu ekleyin, sonra şunu sorun:
 
-<p align="center"><em>Gerçek zamanlı görev listesi oluşturma ve ilerleme takibi</em></p>
-
----
-
-## Beyin Fırtınası Modu
-
-**İkinci bir görüş mü istiyorsunuz?** Beyin Fırtınası Modunu etkinleştirin ve iki yapay zeka ajanının sorununuzu birlikte çözmesine izin verin. Ayarlar panelinden **11 ajandan herhangi 2'sini seçin**.
-
-<p align="center">
-  <img src="docs/gifs/brainstorm example.gif" alt="Beyin Fırtınası Modu" width="700">
-</p>
-
-### 5 İşbirliği Stratejisi
-
-| Strateji | Roller | En İyi Kullanım |
-|----------|--------|----------------|
-| **Quick** | Doğrudan sentez | Basit görevler, hızlı yanıtlar |
-| **Debate** | Eleştirmen vs Savunucu | Mimari kararlar, ödünleşimler |
-| **Red-Team** | Teklif Eden vs Meydan Okuyan | Güvenlik incelemeleri, uç durum keşfi |
-| **Perspectives** | Risk Analisti vs Yenilikçi | Sıfırdan tasarım, teknoloji seçimi |
-| **Delphi** | Kolaylaştırıcı vs İyileştirici | Karmaşık sorunlar, uzlaşmaya varma |
-
-### Neden İki Yapay Zeka Birden İyidir
-
-**Claude Code** (Anthropic), **Codex** (OpenAI), **Gemini** (Google), **GitHub Copilot**, **Cline**, **Cursor**, **OpenClaw**, **OpenCode**, **Qwen Code** (Alibaba), **Ollama** ve **LocalAI** farklı eğitimlere, farklı güçlü yönlere ve farklı kör noktalara sahiptir. Herhangi ikisi birlikte çalıştığında:
-
-- Her yapay zeka diğerinin kaçırabileceği uç durumları yakalar
-- Farklı bakış açıları daha sağlam çözümlere yol açar
-- **Birlikte** tartışır, birbirlerine meydan okur ve en iyi çözümü sentezler
-
-Kıdemli bir geliştirici ve teknik liderin kodunuzu incelemesi gibi — farkı, gerçekten önce tartışmaları.
-
-### Yakınsama Tespiti
-
-Tartışmalar sırasında Mysti, ajan anlaşmasını ve pozisyon kararlılığını takip eder. **Otomatik yakınsama** etkinleştirildiğinde, ajanlar uzlaşmaya vardığında tartışma erken sona erer — kaliteden ödün vermeden zaman kazandırır.
-
-### Ekibinizi Seçin
-
-**Ayarlar Panelinde** hangi iki ajanın işbirliği yapacağını yapılandırın:
-
-<p align="center">
-  <img src="docs/gifs/Brainstorm model selection.gif" alt="Beyin Fırtınası Model Seçimi" width="600">
-</p>
-
-| Kombinasyon | En İyi Kullanım |
-|------------|----------------|
-| Claude + Codex | Derin analiz hızlı iterasyonla buluşur |
-| Claude + Gemini | Kapsamlı akıl yürütme hızlı doğrulamayla |
-| Claude + Copilot | Yerel Claude vs Copilot'un çoklu model yaklaşımını karşılaştırın |
-| Cursor + Gemini | Çoklu model esnekliği Google entegrasyonuyla |
-| OpenClaw + Claude | WebSocket akışı derin akıl yürütmeyle |
-| Qwen + Claude | Alibaba ve Anthropic akıl yürütmesini karşılaştırın |
-| OpenCode + Gemini | Çoklu arka uç esnekliği Google hızıyla |
-| Ollama + Claude | Yerel gizlilik bulut zekasıyla buluşur |
-
-[Tam Beyin Fırtınası dokümantasyonu](docs/BRAINSTORM.md)
-
-### Akıllı Plan Tespiti
-
-Yapay zeka birden fazla uygulama yaklaşımı sunduğunda, Mysti bunları otomatik olarak tespit eder ve tercih ettiğiniz yolu seçmenize olanak tanır.
-
-<p align="center">
-  <img src="docs/screenshots/plan-suggestions.png" alt="Plan Önerileri" width="600">
-</p>
-
-*En az 2 CLI aracının kurulu olması gerekir. Bkz. [Gereksinimler](#gereksinimler).*
-
----
-
-## Temel Özellikler
-
-### Otonom Mod
-
-Yapay zekanın yapılandırılabilir güvenlik kontrolleriyle bağımsız çalışmasına izin verin:
-
-- **Güvenlik Sınıflandırıcı**: Üç seviye — güvenli (otomatik onay), dikkat (moda bağlı), engelli (her zaman reddet)
-- **Üç Güvenlik Modu**: Muhafazakâr, Dengeli, Agresif
-- **Öğrenme Belleği**: İzin tercihlerinizi hatırlar ve zamanla gelişir
-- **Devam Modları**: Uzatılmış otonom oturumlar için hedef tabanlı veya görev kuyruğu
-- **Denetim İzi**: Her otonom karar inceleme için kaydedilir
-
-<p align="center">
-  <img src="docs/gifs/Selecting autonomy mode.gif" alt="Otonomi Modunu Seçme" width="600">
-</p>
-
-[Tam Otonom Mod dokümantasyonu](docs/AUTONOMOUS-MODE.md)
-
-### @Bahsetme Sistemi
-
-Görevleri belirli ajanlara yönlendirin ve dosyaları satır içinde referans gösterin:
-
-<p align="center">
-  <img src="docs/gifs/Agent tagging and multi agent workflows.gif" alt="@Bahsetme Etiketleme" width="600">
-</p>
-
-```
-@claude Bu kodu güvenlik sorunları için incele
-@src/auth.ts @gemini Bu dosya için performans iyileştirmeleri öner
-@claude Testler yaz, sonra @codex optimize et
+```text
+Bu kodun nasıl çalıştığını açıkla ve eklenecek en yararlı sonraki testi belirle.
 ```
 
-- **Dosya bahsetmeleri**: `@filename` geçici bağlam ekler
-- **Ajan bahsetmeleri**: `@agent` görevleri o sağlayıcıya yönlendirir
-- **Zincirleme**: Sonraki ajanlar önceki ajanların yanıtlarını bağlam olarak alır
+Claude Code ve Codex'i yapılandırdıktan sonra bağımsız bir inceleme deneyin:
 
-[Tam @Bahsetme dokümantasyonu](docs/MENTIONS.md)
-
-### Bağlam Sıkıştırma
-
-Bağlam taşmasını önleyen akıllı sohbet yönetimi:
-
-- **Otomatik**: Token kullanımı eşiğe yaklaştığında tetiklenir (varsayılan %75)
-- **Yerel destek**: Claude Code yerleşik `/compact` komutunu kullanır
-- **İstemci tarafı**: Diğer sağlayıcılar akıllı mesaj özetleme kullanır
-- **Panel bazlı takip**: Her sohbet paneli kullanımı bağımsız olarak takip eder
-
-[Tam Sıkıştırma dokümantasyonu](docs/COMPACTION.md)
-
-### 16 Geliştirici Persona
-
-Yapay zekanızın nasıl düşündüğünü şekillendirin. Yapay zekanın sorunlarınıza yaklaşımını değiştiren uzmanlaşmış personalar arasından seçin.
-
-<p align="center">
-  <img src="docs/gifs/Personas and skills.gif" alt="Persona ve Beceriler Paneli" width="550">
-</p>
-
-| Persona | Odak |
-|---------|------|
-| **Mimar** | Sistem tasarımı, ölçeklenebilirlik, temiz yapı |
-| **Hata Ayıklayıcı** | Kök neden analizi, hata düzeltme |
-| **Güvenlik Odaklı** | Güvenlik açıkları, tehdit modelleme |
-| **Performans Ayarlayıcı** | Optimizasyon, profilleme, gecikme |
-| **Prototipçi** | Hızlı iterasyon, PoC'ler |
-| **Yeniden Yapılandırıcı** | Kod kalitesi, bakım kolaylığı |
-| + 10 daha... | Full-Stack, DevOps, Mentor, Tasarımcı... |
-
-[Tam Persona & Beceriler dokümantasyonu](docs/PERSONAS-AND-SKILLS.md)
-
----
-
-### Hızlı Persona Seçimi
-
-Panel açmadan doğrudan araç çubuğundan persona seçin.
-
-<p align="center">
-  <img src="docs/screenshots/persona-toolbar.png" alt="Araç Çubuğu Persona Seçimi" width="550">
-</p>
-
----
-
-### Akıllı Otomatik Öneriler
-
-Mysti mesajınıza göre otomatik olarak ilgili persona ve eylemler önerir.
-
-<p align="center">
-  <img src="docs/gifs/PErsona Suggestion.gif" alt="Otomatik Öneriler" width="550">
-</p>
-
----
-
-### Sohbet Geçmişi
-
-Çalışmanızı asla kaybetmeyin. Tüm sohbetler kaydedilir ve kolayca erişilebilir.
-
-<p align="center">
-  <img src="docs/screenshots/conversation-history.png" alt="Sohbet Geçmişi" width="450">
-</p>
-
----
-
-### Karşılama Hızlı Eylemleri
-
-Yaygın görevler için tek tıklama eylemleriyle hızlıca başlayın.
-
-<p align="center">
-  <img src="docs/screenshots/quick-actions-welcome.png" alt="Hızlı Eylemler" width="550">
-</p>
-
----
-
-### Kapsamlı Ayarlar
-
-Token bütçeleri, erişim seviyeleri ve beyin fırtınası modu dahil Mysti'nin her yönünü ince ayarlayın.
-
-<p align="center">
-  <img src="docs/screenshots/settings-panel.png" alt="Ayarlar Paneli" width="450">
-</p>
-
----
-
-## Gereksinimler
-
-**Zaten Claude, ChatGPT, Gemini veya GitHub Copilot için ödeme yapıyor musunuz? Hazırsınız.**
-
-Mysti mevcut aboneliklerinizle çalışır — ek maliyet yok!
-
-| CLI Aracı | Abonelik | Kurulum |
-|-----------|----------|--------|
-| **Claude Code** (önerilen) | Anthropic API veya Claude Pro/Max | `npm install -g @anthropic-ai/claude-code` |
-| **GitHub Copilot CLI** | GitHub Copilot Pro/Pro+/Business | `npm install -g @github/copilot` |
-| **Gemini CLI** | Google AI API veya Gemini Advanced | `npm install -g @google/gemini-cli` |
-| **Codex CLI** | OpenAI API | OpenAI kurulum kılavuzunu takip edin |
-| **Cline** | Model sağlayıcısına bağlı | `npm install -g cline` |
-| **Cursor** | Cursor aboneliği | `curl https://cursor.com/install -fsS \| bash` |
-| **OpenClaw** | OpenClaw hesabı | `npm install -g openclaw@latest && openclaw onboard --install-daemon` |
-| **OpenCode** | Sağlayıcı API anahtarları (Anthropic, OpenAI, vb.) | `npm i -g opencode-ai@latest` |
-| **Qwen Code** | Qwen OAuth veya API anahtarları | `npm install -g @qwen-code/qwen-code@latest` |
-| **Ollama** | Yerel (abonelik gerekmez) | [ollama.com'dan kurun](https://ollama.com) |
-| **LocalAI** | Yerel (abonelik gerekmez) | [localai.io'dan kurun](https://localai.io) |
-
-Başlamak için sadece **bir** CLI'ye ihtiyacınız var. Beyin Fırtınası Modunu açmak için **herhangi ikisini** kurun.
-
----
-
-## Hızlı Başlangıç
-
-### 1. Mysti'yi Kurun
-
-**Seçenek A:** `Ctrl+P` (Mac'te `Cmd+P`) tuşlarına basın, yapıştırın ve çalıştırın:
-```
-ext install DeepMyst.mysti
+```text
+@claude @codex Bu kodu uç durumlar açısından incele. Bulgularınızı ayrı ayrı açıklayın.
 ```
 
-**Seçenek B:** [VS Code Marketplace'den kurun](https://marketplace.visualstudio.com/items?itemName=DeepMyst.mysti)
+Seçtiğiniz sağlayıcının desteklediği bir erişim modu belirleyin, yanıtını ve yapmak istediği eylemleri inceleyin, sonra adım adım ilerleyin. Mysti'yi kenar çubuğunda kullanabilir ya da daha geniş bir sohbet sekmesinde açabilirsiniz.
 
-### 2. CLI Aracı Kurun
+**[Eksiksiz kurulum kılavuzu](docs/GETTING-STARTED.md)** · [Sorun giderme](docs/GETTING-STARTED.md#if-something-goes-wrong) · [Sağlayıcı uyumluluğu](docs/PROVIDERS.md#permissions-and-compatibility)
 
-```bash
-# Claude Code (önerilen)
-npm install -g @anthropic-ai/claude-code
-claude auth login
+## Ajanlarınızı işe koşun
 
-# Veya GitHub Copilot CLI (GitHub üzerinden Claude, GPT-5, Gemini'ye erişin)
-npm install -g @github/copilot
-copilot  # sonra /login komutunu kullanın
+> **Türkçe yazarken:** Mysti görev sırasını ve aynı anda çalıştırılabilecek görevleri İngilizce sözcüklerden anlar. Bir ajanın diğerini beklemesi için sonraki etiketten hemen önce `then` yazın; `sonra` bu bağı kurmaz. `review`, `assess` veya `opinion` gibi sözcükler ya da bir katalog rolü içermeyen görevler yine çalışır, ancak salt okunur sayılmaz ve sırayla yürütülür. Bu yüzden aşağıdaki bazı örnekler İngilizce bırakılmıştır.
 
-# Veya Gemini CLI
-npm install -g @google/gemini-cli
-gemini
+### Birbirinden bağımsız iki görüş alın
 
-# Veya Cursor
-curl https://cursor.com/install -fsS | bash
-agent login
-
-# Veya OpenClaw
-npm install -g openclaw@latest && openclaw onboard --install-daemon
-openclaw onboard
-
-# Veya OpenCode
-npm i -g opencode-ai@latest
-opencode auth login
-
-# Veya Qwen Code
-npm install -g @qwen-code/qwen-code@latest
-qwen  # sonra /auth yazın
+```text
+@claude @codex What are your opinions on adding a cache to this API?
 ```
 
-Beyin Fırtınası Modu için herhangi iki CLI aracı kurun.
+*(Bu API'ye önbellek eklemek konusunda ne düşünüyorsunuz?)*
 
-### 3. Mysti'yi Açın
+Adı geçen her ajan soruyu alır ve kendi yanıtını verir. Birbirinden bağımsız salt okunur görevler aynı anda çalışabilir. Başarısız olan ya da kullanılamayan bir katılımcı görünür kalır; böylece gerçekten elinize ulaşan sonuçları değerlendirebilirsiniz.
 
-- Etkinlik Çubuğundaki **Mysti simgesine** tıklayın veya
-- `Ctrl+Shift+M` (Mac'te `Cmd+Shift+M`) tuşlarına basın
+![Claude Code ve Codex aynı sohbette birbirinden bağımsız yanıt veriyor](docs/media/previews/agent-opinions.gif)
 
-### 4. Kodlamaya Başlayın
+### Tasarlayın, uygulayın, sonra gözden geçirin
 
-İsteğinizi yazın ve yapay zekanın size yardım etmesine izin verin!
-
----
-
-## Eğik Çizgi Komutları
-
-Yerleşik eğik çizgi komut menüsüyle becerilere ve eylemlere hızlıca erişin.
-
-<p align="center">
-  <img src="docs/gifs/slash commands menu.gif" alt="Eğik Çizgi Komutları Menüsü" width="600">
-</p>
-
----
-
-## 12 Açılıp Kapanabilen Beceri
-
-Davranış değiştiricileri karıştırın ve eşleştirin:
-
-- **Özlü** - Net, kısa iletişim
-- **Test Odaklı** - Kodla birlikte testler
-- **Otomatik Commit** - Artımlı commitler
-- **İlk İlkeler** - Temel akıl yürütme
-- **Kapsam Disiplini** - Göreve odaklı kalma
-- Ve 7 tane daha...
-
-[Tam Persona & Beceriler dokümantasyonu](docs/PERSONAS-AND-SKILLS.md)
-
----
-
-## İzin Kontrolleri
-
-Yapay zekanın yapabileceklerini kontrol altında tutun:
-
-- **Salt okunur** - Yapay zeka yalnızca okuyabilir, asla değiştiremez
-- **İzin iste** - Her dosya değişikliğini onaylayın
-- **Tam erişim** - Yapay zekanın otonom çalışmasına izin verin
-
-<p align="center">
-  <img src="docs/gifs/Semi auto answering questions .gif" alt="İzin Kontrolleri Demosu" width="600">
-</p>
-
----
-
-## Yapılandırma
-
-### Temel Ayarlar
-
-```json
-{
-  "mysti.defaultProvider": "claude-code",
-  "mysti.brainstorm.agents": ["claude-code", "google-gemini"],
-  "mysti.brainstorm.strategy": "quick",
-  "mysti.accessLevel": "ask-permission"
-}
+```text
+@claude Design a retry policy, then @codex review it for edge cases
 ```
 
-### Sağlayıcı Ayarları
+*(Bir yeniden deneme politikası tasarla, ardından @codex bunu uç durumlar açısından incelesin.)*
 
-| Ayar | Varsayılan | Açıklama |
-|------|-----------|----------|
-| `mysti.defaultProvider` | `claude-code` | Birincil yapay zeka sağlayıcısı |
-| `mysti.claudeCodePath` | `claude` | Claude CLI yolu |
-| `mysti.codexPath` | `codex` | Codex CLI yolu |
-| `mysti.geminiPath` | `gemini` | Gemini CLI yolu |
-| `mysti.copilotPath` | `copilot` | Copilot CLI yolu |
-| `mysti.clinePath` | `cline` | Cline CLI yolu |
-| `mysti.cursorPath` | `agent` | Cursor CLI yolu |
-| `mysti.openclawPath` | `openclaw` | OpenClaw CLI yolu |
-| `mysti.opencodePath` | `opencode` | OpenCode CLI yolu |
-| `mysti.qwenCodePath` | `qwen` | Qwen Code CLI yolu |
-| `mysti.ollamaPath` | `ollama` | Ollama CLI yolu |
-| `mysti.localaiPath` | `localai` | LocalAI CLI yolu |
+İkinci ajan birinciyi bekler ve onun tamamlanmış sonucunu alır. Ön koşul olan adım başarısız olursa ona bağlı adım çalıştırılmaz. Aynı kalıbı, uygulama ve ardından gözden geçirme için de kullanabilirsiniz; ortak çalışma alanına yazabilecek işler sırayla yürütülür.
 
-### Beyin Fırtınası Ayarları
+![Claude bir tasarımı tamamlıyor, ardından Codex sonucu gözden geçiriyor](docs/releases/2.0.1-beta.2/media/agent-workflow.gif)
 
-| Ayar | Varsayılan | Açıklama |
-|------|-----------|----------|
-| `mysti.brainstorm.agents` | `["claude-code", "openai-codex"]` | Hangi 2 ajan kullanılacak |
-| `mysti.brainstorm.strategy` | `quick` | Strateji: `quick`, `debate`, `red-team`, `perspectives`, `delphi` |
-| `mysti.brainstorm.autoConverge` | `true` | Ajanlar yakınsadığında otomatik çıkış |
-| `mysti.brainstorm.maxDiscussionRounds` | `3` | Maksimum tartışma turu |
+*Örnek verilerle hazırlanmış gösterim. [Altyazılı anlatımı izleyin](docs/DEMO_GALLERY.md#bring-agents-together).*
 
-### Otonom Ayarlar
+### Her ajana belirli bir rol verin
 
-| Ayar | Varsayılan | Açıklama |
-|------|-----------|----------|
-| `mysti.autonomous.safetyMode` | `balanced` | `conservative`, `balanced`, `aggressive` |
-| `mysti.autonomous.blockPatterns` | `[]` | Her zaman engellenecek özel kalıplar |
+```text
+@claude:critic @codex:reviewer Bu öneriyi değerlendirin
+```
 
-### Sıkıştırma Ayarları
+Katalogdaki roller her ajanın bakış açısını ve erişimini belirler. Tek bir mesajda ayrı ayrı sorular da verebilirsiniz:
 
-| Ayar | Varsayılan | Açıklama |
-|------|-----------|----------|
-| `mysti.compaction.enabled` | `true` | Bağlam sıkıştırmayı etkinleştir |
-| `mysti.compaction.threshold` | `75` | Sıkıştırma eşiği (bağlam penceresinin %'si) |
+```text
+@claude review the authentication design; @codex assess performance
+```
 
-### Genel Ayarlar
+*(@claude kimlik doğrulama tasarımını incelesin; @codex performansı değerlendirsin.)*
 
-| Ayar | Varsayılan | Açıklama |
-|------|-----------|----------|
-| `mysti.accessLevel` | `ask-permission` | Dosya erişim seviyesi |
-| `mysti.agents.autoSuggest` | `true` | Personaları otomatik öner |
-| `mysti.agents.maxTokenBudget` | `0` | Ajan bağlamı için maks token (0 = sınırsız) |
+### Doğru bağlamı ekleyin
 
-[Tam Sağlayıcılar dokümantasyonu](docs/PROVIDERS.md)
+```text
+@src/api.ts @claude @codex Bu API'yi inceleyin
+@problems @claude Bu tanılamaları açıkla
+@git @codex Mevcut değişiklikleri incele
+```
 
----
+İstediğiniz dosyayı dosya seçiciyle belirleyin ya da Context üzerinden ekleyin. Birden çok ajana açıkça görev verirken **Context'i veya dosya bahsetmelerini** kullanın; mesaj kutusuna eklenen dosyalar şu anda bu ajanlara iletilmez.
 
-## Klavye Kısayolları
+### Bir kararı Brainstorm ile tartın
 
-| Eylem | Windows/Linux | Mac |
-|-------|---------------|-----|
-| Mysti'yi Aç | `Ctrl+Shift+M` | `Cmd+Shift+M` |
-| Yeni Sekmede Aç | `Ctrl+Shift+N` | `Cmd+Shift+N` |
+Yapılandırılmış iki ajan ve bir tartışma stratejisi seçin: **Quick**, **Debate**, **Red Team**, **Perspectives** veya **Delphi**. Bir soru, ayrı ayrı yanıtlardan fazlasını gerektirdiğinde ajanların çözümlemelerini, tartışmasını ve son sentezi izleyin.
 
----
+[Ajan görevlendirme kılavuzu](docs/MENTIONS.md) · [Brainstorm stratejileri](docs/BRAINSTORM.md) · [Personalar, beceriler ve roller](docs/PERSONAS-AND-SKILLS.md)
 
-## Komutlar
+## Bir sohbet penceresinden fazlası
 
-| Komut | Açıklama |
-|-------|----------|
-| `Mysti: Open Chat` | Sohbet kenar çubuğunu aç |
-| `Mysti: New Conversation` | Yeni sohbet başlat |
-| `Mysti: Add to Context` | Dosya/seçimi bağlama ekle |
-| `Mysti: Clear Context` | Tüm bağlamı temizle |
-| `Mysti: Open in New Tab` | Sohbeti düzenleyici sekmesi olarak aç |
+| İş akışınız | Mysti'nin sunduğu |
+| --- | --- |
+| **Kodu anlama ve değiştirme** | Akış halinde gelen yanıtlar, sağlayıcıya özgü model ve efor denetimleri, dosya bağlamı, tanılamalar ve Git özetleri. |
+| **İkinci bir görüş alma** | Tamamlanmış bir yanıttan yola çıkarak özgün soruyu başka bir ajana gönderme ya da birkaç ajana açıkça sorma. |
+| **Karar verme** | Bağımsız çözümleme, tartışma, sorgulama ve sentez için Brainstorm stratejileri. |
+| **Görsel bir tasarımı keşfetme** | Sohbetinizin yanında canlı önizleme, cihaz biçimleri ve tema denetimleri sunan Canvas çıktıları. |
+| **Çalışan bir uygulamayı inceleme** | Visual Test; ekran görüntülerini, bulguları ve raporları bir araya getirir. Tarayıcı kurulumu gerekebilir. |
+| **Önceki bir işe dönme** | Sohbet geçmişi, dallandırma, bağlam sıkıştırma ve desteklenen yerel kod değişiklikleri için kontrol noktaları. |
+| **Ekibinizin yöntemlerini uygulama** | Eldeki işe göre yerleşik ve özel personalar, yeniden kullanılabilir beceriler ve katalog rolleri. |
+| **Taslağı sesle yazdırma** | Desteklenen VS Code ses komutlarıyla dikte; metni göndermeden önce gözden geçirin. |
+| **Bağlı araçlarla çalışma** | Desteklenen uygulama ve araçları DeepMyst hesabınız üzerinden yapılandırma ve işte kullanılabilecek bağlantıları seçme. |
+| **İlgili değişiklikleri fark etme** | Yerel Git etkinliği veya desteklenen bağlı GitHub/Slack kaynakları için proaktif izleme; inceleyebileceğiniz, kaynağına bağlantılı kanıtlarla. |
 
----
+### Koda yakın görsel çalışma
 
-## Dokümantasyon
+Bir çıktının görünümünü keşfetmek için **Canvas**'ı, çalışan bir uygulamayı incelemek için **Visual Test**'i kullanın. Bunlar ayrı iş akışlarıdır: işlenmiş bir tasarım ile bir tarayıcı raporu farklı soruları yanıtlar.
 
-| Kılavuz | Açıklama |
-|---------|----------|
-| [Sağlayıcılar](docs/PROVIDERS.md) | Tüm 11 sağlayıcı — kurulum, modeller, özellikler |
-| [Beyin Fırtınası Modu](docs/BRAINSTORM.md) | 5 strateji, yakınsama, ekip seçimi |
-| [Persona & Beceriler](docs/PERSONAS-AND-SKILLS.md) | 16 persona, 12 beceri, özel ajanlar |
-| [Otonom Mod](docs/AUTONOMOUS-MODE.md) | Güvenlik sistemi, bellek, devam modları |
-| [@Bahsetme](docs/MENTIONS.md) | Ajan yönlendirme ve dosya bağlamı |
-| [Sıkıştırma](docs/COMPACTION.md) | Bağlam yönetimi ve özetleme |
-| [Mimari](docs/ARCHITECTURE.md) | Teknik iç yapı ve uzantı noktaları |
-| [Özellikler](docs/FEATURES.md) | Tam özellik referansı |
+[![Tema ve cihaz denetimleriyle örnek bir tasarım gösteren Mysti Canvas](docs/releases/2.0.1-beta.2/media/canvas-design.png)](docs/DEMO_GALLERY.md#design-and-inspect-visually)
 
----
+[Canvas ve Visual Test'i izleyin](docs/DEMO_GALLERY.md#design-and-inspect-visually) · [Tüm özellikler kılavuzu](docs/FEATURES.md)
 
-## Telemetri
+### Başlamadan önce ilgili bağlam
 
-Mysti uzantıyı geliştirmek için **anonim** kullanım verileri toplar:
+**Proactive gelen kutusu**, bir işe başlamadan önce depoda gözlemlenen değişiklikleri ve bağlı kaynaklardaki ilgili kanıtları incelemenizi sağlar. Yerel Git izlemeleri düzenleyici açıkken çalışır; yapılandırılmış bulut görevleri DeepMyst üzerinden yürütülür. İzleme salt okunurdur ve bir ajana eylem yetkisi vermez. [Proactive'i kurun →](docs/PROACTIVE.md)
 
-- Özellik kullanım kalıpları
-- Hata oranları
-- Sağlayıcı tercihleri
+## Tercih ettiğiniz ajanları getirin
 
-**Hiçbir kod, dosya yolu veya kişisel veri asla toplanmaz.**
+Mysti, **16 sağlayıcı bağdaştırıcısı ile Mysti koordinatörünü** içerir. Hâlihazırda kullandığınız araçlarla başlayın, bir iş gerektirdiğinde diğerlerini yapılandırın.
 
-VSCode'un telemetri ayarına uyar. Devre dışı bırakma:
-Ayarlar > Telemetry: Telemetry Level > off
+| Sağlayıcı ailesi | Kullanılabilir bağdaştırıcılar |
+| --- | --- |
+| Kodlama ajanları | Claude Code · OpenAI Codex · Google Gemini CLI · GitHub Copilot CLI · Cline · Cursor |
+| Diğer kodlama araçları | OpenClaw · OpenCode · Qwen Code · Hermes · Continue · Kimi Code |
+| Yerel uç noktalar ve API uç noktaları | Ollama · LocalAI · OpenRouter · MiniMax |
+| Mysti koordinatörü | DeepMyst ağ geçidi veya doğrudan yapılandırılmış bir OpenRouter anahtarı; desteklenen araçlar ve ajanlara görev devriyle |
 
----
+Her bağdaştırıcının kendi kurulumu ve yetenekleri vardır. Modeller, abonelikler, ekler, onaylar ve kullanılabilir denetimler, seçilen sağlayıcıya ve hesaba bağlıdır. Ollama ve LocalAI bağdaştırıcıları araç çağrısı önerilerini çalıştırmaz, yalnızca gösterir. Bir sağlayıcının katalogda yer alması, her sağlayıcı/sürüm/hesap birleşiminin gerçek ortamda kabul testini tamamladığı anlamına gelmez.
 
-## Katkıda Bulunanlar
+**[Bir sağlayıcı seçip yapılandırın →](docs/PROVIDERS.md)**
 
-Mysti'yi daha iyi yapmaya yardımcı olan herkese teşekkürler!
+## Bağlam, izinler ve kurtarma
+
+- **Neyi paylaşacağınızı seçin.** Çalışma alanı dosyalarını, seçili metni, tanılamaları, Git bağlamını veya desteklenen ekleri ekleyin. Her sohbet paneli kendi bağlamını tutar.
+- **İstenen işi inceleyin.** Hangi ajana ait olduğu belirtilen araç etkinliğini izleyin; sağlayıcınızın desteklediği erişim ve onay modlarını kullanın. Ajan etiketleri ek yetki vermez.
+- **Durdurun ve yeniden odaklanın.** Etkin bir isteği iptal edin, sonucunu inceleyin ve daha net bir devam mesajı gönderin. Durdurmak, tamamlanmış dış eylemleri geri almaz.
+- **Daha önceki bir noktaya dönün.** Bir sohbeti dallandırın ya da desteklenen yerel kod değişikliklerini kurtarmak için kontrol noktalarını kullanın. Projeniz için her zamanki sürüm denetimini ve yedekleri sürdürün.
+
+İstemler ve sağladığınız bağlam, yapılandırılmış sağlayıcıya gider. Bağlı DeepMyst özellikleri hesabınızı ve seçtiğiniz bağlantıları kullanır. Mysti'nin telemetrisi VS Code'un telemetri ayarıyla bütünleşiktir; yerel modelle sohbet etmek, bağlı her özelliği çevrimdışı yapmaz. Bkz. [sağlayıcı onay sözleşmeleri](docs/NATIVE_APPROVAL.md), [özellik kılavuzu](docs/FEATURES.md) ve [güvenlik politikası](.github/SECURITY.md).
+
+## Beta 2'deki yenilikler
+
+Bu sürüm güvenilir bağlam, iptal ve kurtarma üzerine odaklanır:
+
+- **OpenCode'da durdurma temizliği:** ayrı süreç gruplarında çalışan, Mysti'ye ait alt kabuk süreçleri de iptale dahil edilir; bu davranış gerçek macOS üzerinde sınırlı kapsamda doğrulanmıştır.
+- **Sohbet sahipliği:** taslaklar, ekler, sıradaki mesajlar, geçmiş ve ikinci görüşler daha sağlam biçimde ele alınır.
+- **Windows'ta CLI güncellemeleri:** npm tabanlı belirli kurulumlar, kabuk metin yerleştirmesi kullanılmadan denetlenir.
+- **Daha güvenli giriş noktaları:** istem içeren derin bağlantılar eklenmeden önce incelemeye sunulur, paylaşılan içe aktarmalarda varsayılan seçenek reddetmektir ve hassas Git yapılandırması koordinatörün okumalarının dışında tutulur.
+- **İncelenebilir bir sürüm:** yeterliliği doğrulanmış bir VSIX, sağlama toplamları, test kanıtları, 15 özellik kaydı ve başka sürümlerde de kullanılabilecek bir yayın kontrol listesi.
+
+[Sürüm notları](docs/releases/2.0.1-beta.2/RELEASE-NOTES.md) · [Değişiklik günlüğü](CHANGELOG.md) · [Doğrulama](docs/releases/2.0.1-beta.2/VALIDATION.md) · [Kararlı sürüme kadar kalan işler](docs/PRODUCTION_READINESS.md)
+
+## Sık sorulan sorular
+
+<details>
+<summary><strong>Birden fazla ajana veya DeepMyst hesabına ihtiyacım var mı?</strong></summary>
+
+Normal sohbet için yapılandırılmış tek bir sağlayıcı yeterlidir. İki ajanın yer aldığı iş akışlarında ikisinin de yapılandırılmış olması gerekir. Doğrudan CLI ve uç nokta sağlayıcıları kendi kimlik bilgilerini kullanır; DeepMyst oturumu ise ağ geçidi ve bağlı DeepMyst özellikleri için kullanılır. Mysti koordinatörü, doğrudan yapılandırılmış bir OpenRouter anahtarını da destekler.
+
+</details>
+
+<details>
+<summary><strong>Mysti'yi kurmak model erişimi veya kredi sağlar mı?</strong></summary>
+
+Hayır. Mysti, Apache-2.0 lisanslı açık kaynaklı bir eklentidir. Sağlayıcı abonelikleri, model erişimi, API ücretleri ve varsa DeepMyst hesabı gereksinimleri ayrıdır. Çok ajanlı bir iş çalıştırdığınızda, katılan her sağlayıcı kendi kullanımını ayrıca ücretlendirebilir.
+
+</details>
+
+<details>
+<summary><strong>Yerel modelleri kullanabilir miyim?</strong></summary>
+
+Evet. Ollama'yı veya LocalAI'ı, çalışan bir sunucu ve kullanılabilir bir modelle yapılandırın. Bu bağdaştırıcılar sohbeti destekler ve önerilen araç çağrılarını gösterir; bu önerileri çalıştırmaz. Yapılandırılmış diğer sağlayıcılar ve bağlı özellikler uzak hizmetleri kullanabilir.
+
+</details>
+
+<details>
+<summary><strong>Ajanlar aynı dosyaları aynı anda düzenler mi?</strong></summary>
+
+Birbirinden bağımsız salt okunur görevler aynı anda yürüyebilir. Ortak çalışma alanını değiştirebilecek işler sırayla yürütülür. Açıkça yazılan <code>then</code>, sonraki görevin bir önceki görevden başarılı bir sonuç beklemesini sağlar. Bu, sohbet içinde işleyen bir akıştır ve sağlayıcının geçerli erişim denetimlerine tabidir.
+
+</details>
+
+<details>
+<summary><strong>Bir ajan, model veya izin modu neden kullanılamıyor?</strong></summary>
+
+Kurulum, kimlik doğrulama, model kullanım hakkı ve aktarım yeteneği ayrı ayrı gereksinimlerdir. Sağlayıcının kurulum kartına ve varsa yükseltme yönergelerine bakın. Bazı bağdaştırıcılar her erişim modunu zorunlu kılamaz. Desteklenen bir birleşim seçmek için [uyumluluk kılavuzunu](docs/PROVIDERS.md#permissions-and-compatibility) kullanın.
+
+</details>
+
+<details>
+<summary><strong>Üretim ortamına hazır mı?</strong></summary>
+
+Mysti 2.0.1 hâlâ beta aşamasındadır. Sürüm; kaynak kod, tarayıcı, çalışma zamanı, paket ve düzenleyici için otomatik doğrulama içerir. Gerçek sağlayıcı ve hesapların tam kapsamı, daha geniş kurtarma ve yükseltme kabulü ile uzun süreli testler henüz tamamlanmamıştır. [Hazırlık raporu](docs/PRODUCTION_READINESS.md) kanıtları, açık işleri ve yeniden kullanılabilir yayın ölçütlerini listeler.
+
+</details>
+
+## Belgeler
+
+Bağlantı verilen belgeler İngilizcedir.
+
+**[Belgeler ana sayfası](docs/README.md)** · [Görsel anlatımlar](docs/walkthroughs/README.md) · [Sorun giderme](docs/TROUBLESHOOTING.md) · [Yedekleme ve kurtarma](docs/BACKUP-AND-RECOVERY.md) · [Gizlilik](docs/PRIVACY.md)
+
+| Kullanmaya başlayın | Derinlere inin |
+| --- | --- |
+| [Başlangıç](docs/GETTING-STARTED.md): kurulum, ilk görev ve sorun giderme | [Özellik kılavuzu](docs/FEATURES.md): sohbet, bağlam, denetimler ve ayarlar |
+| [Sağlayıcı kurulumu](docs/PROVIDERS.md): hesaplar, modeller ve yetenek farkları | [Personalar ve beceriler](docs/PERSONAS-AND-SKILLS.md): yeniden kullanılabilir yöntemler ve özel yönergeler |
+| [Ajan görevlendirme](docs/MENTIONS.md): etiketler, roller, paralel görüşler ve devirler | [Proactive](docs/PROACTIVE.md): izlemeler, kanıtlar ve kapsam |
+| [Brainstorm](docs/BRAINSTORM.md): tartışma stratejileri ve sentez | [Mimari](docs/ARCHITECTURE.md): ana süreç, webview, yönlendirme ve sağlayıcılar |
+| [Demo galerisi](docs/DEMO_GALLERY.md): tek bir özelliğe odaklanan 15 anlatım | [Üretime hazırlık](docs/PRODUCTION_READINESS.md): durum ve yayın kontrol listesi |
+
+**Başvuru:** [Ayarlar](docs/SETTINGS.md) · [Komutlar ve kısayollar](docs/COMMANDS.md). **Ajanlar için:** [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [Makinece okunabilir belge haritası](docs/navigation.json).
+
+## Bizimle geliştirin
+
+Yeniden üretilebilen hata bildirimleri, gerçek sağlayıcılarla uyumluluk denetimleri, erişilebilir arayüz iyileştirmeleri ve sınanmış belge düzeltmeleri yararlı katkılardır. Hata bildirirken Mysti, VS Code, işletim sistemi ve sağlayıcı sürümlerinizi yazın; özel bağlamı çıkarın.
+
+`.nvmrc` dosyasındaki Node sürümünü kullanın, ardından:
+
+```sh
+npm ci
+npm run typecheck
+npm test
+npm run watch
+```
+
+Eklenti geliştirme penceresini (Extension Development Host) başlatmak için **F5**'e basın. Geliştirme akışı, tarayıcı denetimleri ve sağlayıcı sözleşmeleri için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bakın.
+
+[Hata bildirin](https://github.com/DeepMyst/Mysti/issues/new/choose) · [Bir fikri tartışın](https://github.com/DeepMyst/Mysti/issues) · [Yol haritasını inceleyin](plans/README.md)
+
+## Katkıda bulunanlar
+
+Mysti'yi daha iyi hale getirmeye yardım eden herkese teşekkürler!
 
 <a href="https://github.com/BahaAbuNojaim"><img src="https://avatars.githubusercontent.com/u/6247079?v=4" width="60" height="60" style="border-radius:50%" alt="BahaAbuNojaim" /></a>
 <a href="https://github.com/MostlyKIGuess"><img src="https://avatars.githubusercontent.com/u/135974627?v=4" width="60" height="60" style="border-radius:50%" alt="MostlyKIGuess" /></a>
 <a href="https://github.com/a-programmers-programmer"><img src="https://avatars.githubusercontent.com/u/161260774?v=4" width="60" height="60" style="border-radius:50%" alt="a-programmers-programmer" /></a>
 <a href="https://github.com/patrick-fu"><img src="https://avatars.githubusercontent.com/u/20736775?v=4" width="60" height="60" style="border-radius:50%" alt="patrick-fu" /></a>
+<a href="https://github.com/3em0"><img src="https://avatars.githubusercontent.com/u/59153706?v=4" width="60" height="60" style="border-radius:50%" alt="3em0" /></a>
 
-Katılmak ister misiniz? Aşağıdaki [Katkıda Bulunma](#katkıda-bulunma) bölümüne göz atın.
+[Katkı kılavuzuyla](CONTRIBUTING.md) topluluğa katılın.
 
----
+## Denemeye hazır mısınız?
 
-## Star Geçmişi
+Bir ajan seçin ve projenizdeki gerçek bir işle başlayın. Gerektiğinde bir bakış açısı daha ekleyin.
 
-Mysti işinize yaradıysa, bir star vermeyi düşünün — başkalarının projeyi keşfetmesine yardımcı olur ve bizi motive eder!
-
-<p align="center">
-  <a href="https://github.com/DeepMyst/Mysti/stargazers">
-    <img src="https://img.shields.io/github/stars/DeepMyst/Mysti?style=for-the-badge&logo=github&color=yellow" alt="GitHub Stars" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://www.star-history.com/?repos=DeepMyst%2FMysti&type=date">
-    Star Geçmişi Grafiği ↗
-  </a>
-</p>
-
----
-
-## Katkıda Bulunma
-
-Katkıları memnuniyetle karşılıyoruz! Hata raporları, özellik istekleri veya kod katkıları olabilir.
-
-- **İyi İlk Issue'lar**: [`good first issue`](https://github.com/DeepMyst/Mysti/labels/good%20first%20issue) etiketlerini arayın
-- **Geliştirme**: VS Code'da `F5` tuşuna basarak Uzantı Geliştirme Host'unu başlatın
-- **Pull Request**: Fork yapın, özellik dalı oluşturun ve PR gönderin
-
-Ayrıntılı yönergeler için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bakın.
-
----
+**[Beta 2'yi indirin →](https://github.com/DeepMyst/Mysti/releases/download/v2.0.1-beta.2/mysti-2.0.1-beta.2.vsix)** · [Marketplace sayfasını açın](https://marketplace.visualstudio.com/items?itemName=DeepMyst.mysti) · [Kurulum kılavuzunu izleyin](docs/GETTING-STARTED.md)
 
 ## Lisans
 
-Apache License 2.0 — ticari amaçlar dahil kullanmak, değiştirmek ve dağıtmak serbesttir.
-Tam metin için `LICENSE` dosyasına bakın.
-
----
-
-<p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=DeepMyst.mysti">Kur</a> •
-  <a href="https://github.com/DeepMyst/Mysti/issues">Sorun Bildir</a> •
-  <a href="https://github.com/DeepMyst/Mysti">GitHub</a>
-</p>
-
-<p align="center">
-  <strong>Mysti</strong> — <a href="https://www.deepmyst.com/mysti">DeepMyst Inc</a> tarafından oluşturuldu<br>
-  <sub>Mysti ile yapıldı</sub>
-</p>
+[Apache License 2.0](LICENSE). [DeepMyst](https://www.deepmyst.com/mysti) ve Mysti topluluğu tarafından geliştirilmiştir. Sağlayıcı adları ve ticari markalar ilgili sahiplerine aittir.
